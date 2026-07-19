@@ -18,8 +18,7 @@ export const createProductService = async (productData) => {
     return nuevoProducto;
 };
 
-export const createProductService = async (productData) => {
-    // Simulamos guardar en la nube asignando un ID aleatorio
-    const nuevoProducto = { id: Math.random().toString(36).substr(2, 9), ...productData };
-    return nuevoProducto;
+export const deleteProductService = async (id) => {
+    // Aquí se ejecutaría el borrado en Firebase más adelante
+    return true; 
 };
