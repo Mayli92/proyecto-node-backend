@@ -3,13 +3,18 @@ import cors from 'cors';
 import bodyParser from 'body-parser';
 import dotenv from 'dotenv';
 
-// Ejecutamos la configuración de dotenv
+import productosRoutes from './routes/products.routes.js';
+import authRoutes from './routes/auth.routes.js';
+
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
+app.use(bodyParser.json());
+app.use('/api/products', productosRoutes);
+app.use('/auth', authRoutes);
 
 app.get('/', (req, res) => {
     res.json({ mensaje: "Servidor corriendo perfectamente" });
