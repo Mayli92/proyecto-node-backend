@@ -14,7 +14,7 @@ export const verificarToken = (req, res, next) => {
         });
     }
 
-    // El formato suele ser "Bearer TOKEN_AQUÍ", por lo que separamos el string por el espacio
+   
     const token = authHeader.split(' ')[1];
 
     if (!token) {
