@@ -1,24 +1,26 @@
-const productosFicticios = [
-    { id: "1", nombre: "Teclado Mecánico", precio: 45000 },
-    { id: "2", nombre: "Mouse Gamer", precio: 25000 }
-];
+import { 
+    getAllProductsModel, 
+    getProductByIdModel, 
+    createProductModel, 
+    deleteProductModel 
+} from '../models/products.model.js';
 
 export const getAllProductsService = async () => {
-    // Aquí irá la consulta a Firebase en el futuro
-    return productosFicticios;
+    return await getAllProductsModel();
 };
 
 export const getProductByIdService = async (id) => {
-    return productosFicticios.find(p => p.id === id) || null;
+    return await getProductByIdModel(id);
 };
 
 export const createProductService = async (productData) => {
-    // Simulamos guardar en la nube asignando un ID aleatorio
-    const nuevoProducto = { id: Math.random().toString(36).substr(2, 9), ...productData };
-    return nuevoProducto;
+    // Aseguramos que el precio se guarde como un número real en Firestore
+    if (productData.precio) {
+        productData.precio = Number(productData.precio);
+    }
+    return await createProductModel(productData);
 };
 
 export const deleteProductService = async (id) => {
-    // Aquí se ejecutaría el borrado en Firebase más adelante
-    return true; 
+    return await deleteProductModel(id);
 };
