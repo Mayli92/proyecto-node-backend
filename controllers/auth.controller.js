@@ -1,17 +1,38 @@
-import { loginService } from '../services/auth.service.js';
+import jwt from 'jsonwebtoken';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 export const login = async (req, res) => {
+    const { email, password } = req.body;
+
     try {
-        const { email, password } = req.body;
-        const resultado = await loginService(email, password);
-        if (!resultado) {
+        
+        if (email === "admin@empresa.com" && password === "123456") {
+            
+        
+            const payload = {
+                email: email,
+                role: "admin"
+            };
+
+            
+            const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '2h' });
+
+            return res.json({
+                mensaje: "Autenticación exitosa",
+                token: `Bearer ${token}` 
+            });
+        } else {
             return res.status(401).json({
                 error: "Error de autenticación",
                 mensaje: "Credenciales incorrectas de usuario"
             });
         }
-        res.json({ mensaje: "Autenticación exitosa", token: resultado.token });
     } catch (error) {
-        res.status(500).json({ error: "Error en el servidor", detalle: error.message });
+        return res.status(500).json({
+            error: "Internal Server Error",
+            mensaje: "Hubo un problema al generar el token"
+        });
     }
 };
